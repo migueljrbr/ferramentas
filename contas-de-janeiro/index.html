@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IPVA e IPTU 2027: à vista com desconto ou parcelado? Calculadora grátis</title>
+<meta name="description" content="Descubra em 1 minuto se vale pagar IPVA, IPTU, matrícula e seguro à vista com desconto ou parcelar, com a Selic de 13,75%. Monte também o plano das contas de janeiro de 2027. Grátis, sem cadastro.">
+<meta property="og:title" content="IPVA e IPTU 2027: à vista ou parcelado? Faça a conta">
+<meta property="og:description" content="Calculadora gratuita para as contas de começo de ano: desconto à vista x parcelamento e plano para janeiro não apertar.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<link rel="canonical" href="https://migueljrbr.github.io/ferramentas/contas-de-janeiro/">
+<meta name="theme-color" content="#0b1f4b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1f4b'/%3E%3Ctext x='32' y='43' font-size='30' font-family='Arial' font-weight='700' text-anchor='middle' fill='%2338bdf8'%3EJ%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --verde:#0b1f4b; --verde-2:#1667d9; --verde-claro:#e8f1fd; --amarelo:#38bdf8;
+  --tinta:#0f1b33; --texto:#36435a; --suave:#61708a; --linha:#d6e0ef; --fundo:#f5f8fc; --branco:#fff;
+  --alerta:#b45309; --alerta-bg:#fff4dd; --perigo:#b42318; --perigo-bg:#fdeceb;
+  --raio:14px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--texto);background:var(--fundo);line-height:1.55;font-size:16px}
+a{color:var(--verde-2)}
+.wrap{max-width:980px;margin:0 auto;padding:0 18px}
+header.topo{background:var(--verde);color:#fff}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0;gap:12px}
+.marca{font-weight:800;letter-spacing:-.02em;color:#fff;text-decoration:none;font-size:18px}
+.marca span{color:var(--amarelo)}
+.nav nav{display:flex;gap:16px;flex-wrap:wrap}
+.nav nav a{color:#d3e3fb;text-decoration:none;font-size:14px}
+.nav nav a:hover{color:#fff}
+.hero{padding:34px 0 46px}
+.selo{display:inline-block;background:rgba(56,189,248,.16);color:var(--amarelo);border:1px solid rgba(56,189,248,.4);padding:4px 10px;border-radius:99px;font-size:13px;font-weight:600}
+h1{font-size:clamp(28px,5.2vw,44px);line-height:1.1;letter-spacing:-.03em;margin:14px 0 12px;color:#fff}
+.hero p{max-width:640px;color:#d3e3fb;font-size:18px;margin:0 0 22px}
+.atalhos{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-block;border:0;border-radius:10px;padding:12px 18px;font-weight:700;font-size:15px;text-decoration:none;cursor:pointer;font-family:inherit}
+.btn-amarelo{background:var(--amarelo);color:#06203f}
+.btn-vazado{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.45)}
+.btn-verde{background:var(--verde);color:#fff}
+.btn[disabled]{opacity:.6;cursor:not-allowed}
+section{padding:38px 0}
+h2{font-size:clamp(22px,3.6vw,30px);letter-spacing:-.02em;color:var(--tinta);margin:0 0 6px;line-height:1.2}
+.sub{color:var(--suave);margin:0 0 20px}
+.grade{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.mudou{background:var(--branco);border:1px solid var(--linha);border-radius:var(--raio);padding:16px}
+.mudou b.num{display:block;font-size:24px;color:var(--verde);letter-spacing:-.02em}
+.mudou h3{margin:2px 0 6px;font-size:15px;color:var(--tinta)}
+.mudou p{margin:0;font-size:14px;color:var(--suave)}
+.cartao{background:var(--branco);border:1px solid var(--linha);border-radius:var(--raio);padding:22px;box-shadow:0 1px 2px rgba(20,35,27,.04)}
+.calc{display:grid;gap:22px;grid-template-columns:1fr 1fr;align-items:start}
+@media (max-width:760px){.calc{grid-template-columns:1fr}}
+label{display:block;font-size:14px;font-weight:600;color:var(--tinta);margin:0 0 6px}
+.campo{margin-bottom:14px}
+.dica{font-size:12.5px;color:var(--suave);font-weight:400;margin-top:4px}
+input,select{width:100%;padding:11px 12px;border:1px solid #c2cfe2;border-radius:10px;font-size:16px;font-family:inherit;background:#fff;color:var(--tinta)}
+input:focus,select:focus{outline:2px solid var(--verde-2);outline-offset:1px;border-color:var(--verde-2)}
+.resultado{background:var(--verde-claro);border-radius:12px;padding:18px}
+.resultado .rot{font-size:13px;color:var(--suave);font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.resultado .grande{font-size:38px;font-weight:800;color:var(--verde);letter-spacing:-.03em;line-height:1.1;margin:2px 0 10px;font-variant-numeric:tabular-nums}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+td,th{padding:7px 0;border-bottom:1px solid rgba(11,31,75,.14);text-align:left}
+td:last-child,th:last-child{text-align:right;font-variant-numeric:tabular-nums}
+tr:last-child td{border-bottom:0}
+.aviso{border-radius:10px;padding:11px 13px;font-size:14px;margin-top:12px}
+.aviso.ok{background:#e1effe;color:#0b1f4b}
+.aviso.atencao{background:var(--alerta-bg);color:var(--alerta)}
+.aviso.perigo{background:var(--perigo-bg);color:var(--perigo)}
+.barra{height:12px;background:#cddcf2;border-radius:99px;overflow:hidden;margin:8px 0 12px}
+.barra i{display:block;height:100%;background:var(--verde-2);border-radius:99px;width:0;transition:width .25s}
+.barra i.atencao{background:#d97706}.barra i.perigo{background:var(--perigo)}
+.kit{background:linear-gradient(135deg,#0b1f4b,#1667d9);color:#fff;border-radius:18px;padding:28px;display:grid;gap:22px;grid-template-columns:1.3fr 1fr;align-items:center}
+@media (max-width:760px){.kit{grid-template-columns:1fr}}
+.kit h2{color:#fff}
+.kit ul{margin:12px 0 0;padding-left:20px;color:#d3e3fb}
+.kit li{margin-bottom:6px}
+.preco{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:14px;padding:20px;text-align:center}
+.preco s{color:#b3cdf2;font-size:15px}
+.preco .valor{font-size:40px;font-weight:800;color:var(--amarelo);letter-spacing:-.03em;line-height:1.1}
+.preco small{display:block;color:#d3e3fb;margin:6px 0 14px}
+.preco .btn{width:100%}
+details{background:var(--branco);border:1px solid var(--linha);border-radius:12px;padding:14px 16px;margin-bottom:10px}
+summary{font-weight:700;color:var(--tinta);cursor:pointer}
+details p{margin:10px 0 0}
+.cal{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.cal div{background:var(--branco);border:1px solid var(--linha);border-radius:10px;padding:10px 12px;font-size:14px}
+.cal b{display:block;color:var(--tinta)}
+.cal .dasn{border-color:#38bdf8;background:#f0f8ff}
+footer{background:#0a1530;color:#a3b4d1;font-size:13.5px;padding:26px 0 40px;margin-top:20px}
+footer a{color:#cddcf2}
+.fontes li{margin-bottom:4px}
+
+.linhas{display:grid;gap:8px}
+.linha{display:grid;grid-template-columns:1fr 140px;gap:8px;align-items:center}
+.linha span{font-size:14.5px;color:var(--tinta);font-weight:600}
+.duas{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:420px){.duas{grid-template-columns:1fr}}
+.tab-uf{background:var(--branco);border:1px solid var(--linha);border-radius:var(--raio);padding:6px 16px;overflow-x:auto}
+.tab-uf td,.tab-uf th{padding:9px 6px;border-bottom:1px solid var(--linha)}
+.tab-uf td:last-child,.tab-uf th:last-child{text-align:left}
+.tab-uf button{background:var(--verde-claro);color:var(--verde);border:0;border-radius:8px;padding:6px 10px;font-weight:700;font-size:13px;cursor:pointer;font-family:inherit;white-space:nowrap}
+.passos{counter-reset:p;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.passos div{background:var(--branco);border:1px solid var(--linha);border-radius:var(--raio);padding:16px;font-size:14.5px}
+.passos div:before{counter-increment:p;content:counter(p);display:inline-block;width:26px;height:26px;line-height:26px;text-align:center;border-radius:99px;background:var(--verde);color:#fff;font-weight:700;margin-bottom:6px}
+.passos b{display:block;color:var(--tinta)}
+</style>
+</head>
+<body>
+
+<header class="topo">
+  <div class="wrap">
+    <div class="nav">
+      <a class="marca" href="../">Contas de <span>Janeiro</span></a>
+      <nav>
+        <a href="#vista">À vista ou parcelado</a>
+        <a href="#plano">Plano das contas</a>
+        <a href="#estados">IPVA por estado</a>
+        <a href="#planilha">Planilha</a>
+      </nav>
+    </div>
+    <div class="hero">
+      <span class="selo">Atualizado em 1º de janeiro de 2027</span>
+      <h1>IPVA, IPTU, matrícula: à vista com desconto ou parcelado?</h1>
+      <p>Com a Selic em 13,75% ao ano, um desconto pequeno pode render menos do que o dinheiro parado na sua conta. Faça a conta em 1 minuto, sem cadastro.</p>
+      <div class="atalhos">
+        <a class="btn btn-amarelo" href="#vista">Fazer a conta</a>
+        <a class="btn btn-vazado" href="#plano">Montar meu plano de janeiro</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="vista">
+  <div class="wrap">
+    <h2>À vista com desconto ou parcelado sem juros?</h2>
+    <p class="sub">Serve para IPVA, IPTU, matrícula, material escolar, seguro e qualquer conta que dá desconto na cota única.</p>
+    <div class="cartao calc">
+      <div>
+        <div class="campo">
+          <label for="avConta">Qual conta?</label>
+          <select id="avConta">
+            <option>IPVA</option><option>IPTU</option><option>Matrícula ou anuidade escolar</option><option>Seguro do carro</option><option>Outra conta</option>
+          </select>
+        </div>
+        <div class="duas">
+          <div class="campo">
+            <label for="avValor">Valor cheio (R$)</label>
+            <input id="avValor" type="number" inputmode="decimal" min="0" step="0.01" value="2400">
+          </div>
+          <div class="campo">
+            <label for="avDesc">Desconto à vista (%)</label>
+            <input id="avDesc" type="number" inputmode="decimal" min="0" max="99" step="0.1" value="3">
+          </div>
+        </div>
+        <div class="duas">
+          <div class="campo">
+            <label for="avParc">Número de parcelas</label>
+            <input id="avParc" type="number" inputmode="numeric" min="2" max="24" step="1" value="5">
+          </div>
+          <div class="campo">
+            <label for="avPrimeira">1ª parcela</label>
+            <select id="avPrimeira">
+              <option value="0">Agora, junto da cota única</option>
+              <option value="1">Daqui a 1 mês</option>
+            </select>
+          </div>
+        </div>
+        <div class="campo">
+          <label for="avOnde">Onde o seu dinheiro está rendendo?</label>
+          <select id="avOnde">
+            <option value="cdi">Conta ou CDB que rende 100% do CDI</option>
+            <option value="poupanca">Poupança</option>
+            <option value="zero">Conta corrente, sem render</option>
+            <option value="outro">Outra taxa (digite abaixo)</option>
+            <option value="sem">Não tenho o valor todo agora</option>
+          </select>
+        </div>
+        <div class="campo">
+          <label for="avTaxa" id="avTaxaRot">Rendimento líquido ao mês (%)</label>
+          <input id="avTaxa" type="number" inputmode="decimal" min="0" max="20" step="0.01" value="0.83">
+          <div class="dica" id="avTaxaDica"></div>
+        </div>
+      </div>
+      <div>
+        <div class="resultado">
+          <div class="rot" id="avRot">Melhor opção</div>
+          <div class="grande" id="avVeredito">À vista</div>
+          <table id="avTabela"></table>
+          <div class="aviso ok" id="avAviso"></div>
+        </div>
+        <p class="dica" style="margin-top:10px">A conta compara o valor à vista com o quanto você precisaria ter hoje, aplicado, para pagar todas as parcelas. Multa e juros por atraso não entram: pague sempre em dia.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="estados" style="padding-top:0">
+  <div class="wrap">
+    <h2>Desconto do IPVA 2027 em alguns estados</h2>
+    <p class="sub">Toque em “Usar” para levar o desconto para a calculadora. Valores divulgados até 1º/01/2027; confirme data e percentual na Secretaria da Fazenda do seu estado antes de pagar.</p>
+    <div class="tab-uf">
+      <table>
+        <thead><tr><th>Estado</th><th>Cota única</th><th>Parcelamento</th><th></th></tr></thead>
+        <tbody id="ufCorpo"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="plano" style="padding-top:0">
+  <div class="wrap">
+    <h2>Plano das contas do começo do ano</h2>
+    <p class="sub">Some tudo o que chega entre janeiro e março, veja o peso na sua renda e quanto guardar por mês para 2028 não apertar.</p>
+    <div class="cartao calc">
+      <div>
+        <div class="linhas">
+          <div class="linha"><span>IPVA e licenciamento</span><input id="plIpva" type="number" inputmode="decimal" min="0" step="0.01" value="2400" aria-label="IPVA e licenciamento"></div>
+          <div class="linha"><span>IPTU</span><input id="plIptu" type="number" inputmode="decimal" min="0" step="0.01" value="1200" aria-label="IPTU"></div>
+          <div class="linha"><span>Matrícula e material escolar</span><input id="plEscola" type="number" inputmode="decimal" min="0" step="0.01" value="0" aria-label="Matrícula e material escolar"></div>
+          <div class="linha"><span>Seguros (carro, casa, vida)</span><input id="plSeguro" type="number" inputmode="decimal" min="0" step="0.01" value="0" aria-label="Seguros"></div>
+          <div class="linha"><span>Fatura das festas e férias</span><input id="plFesta" type="number" inputmode="decimal" min="0" step="0.01" value="0" aria-label="Fatura das festas e férias"></div>
+          <div class="linha"><span>Outras (anuidades, conselho, etc.)</span><input id="plOutras" type="number" inputmode="decimal" min="0" step="0.01" value="0" aria-label="Outras contas"></div>
+        </div>
+        <div class="duas" style="margin-top:16px">
+          <div class="campo">
+            <label for="plRenda">Renda líquida da casa por mês (R$)</label>
+            <input id="plRenda" type="number" inputmode="decimal" min="0" step="0.01" value="5000">
+          </div>
+          <div class="campo">
+            <label for="plMeses">Em quantos meses quer quitar?</label>
+            <select id="plMeses">
+              <option value="1">1 mês</option><option value="2">2 meses</option><option value="3" selected>3 meses</option><option value="4">4 meses</option><option value="5">5 meses</option><option value="6">6 meses</option>
+            </select>
+          </div>
+        </div>
+        <div class="campo">
+          <label for="plReserva">Quanto já tem guardado para isso (R$)</label>
+          <input id="plReserva" type="number" inputmode="decimal" min="0" step="0.01" value="0">
+        </div>
+      </div>
+      <div>
+        <div class="resultado">
+          <div class="rot">Total das contas de começo de ano</div>
+          <div class="grande" id="plTotal">R$ 0,00</div>
+          <div class="barra"><i id="plBarra"></i></div>
+          <table id="plTabela"></table>
+          <div class="aviso ok" id="plAviso"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <h2>Como decidir em 4 passos</h2>
+    <p class="sub">A regra de bolso que a calculadora aplica.</p>
+    <div class="passos">
+      <div><b>Tem o dinheiro e ele rende pouco?</b>Na poupança ou parado na conta, quase todo desconto à vista compensa.</div>
+      <div><b>Rende 100% do CDI?</b>Compare o desconto com o rendimento líquido do período. Em 5 parcelas, o ponto de equilíbrio hoje fica perto de 1,6%.</div>
+      <div><b>Não tem o valor todo?</b>Parcele sem juros. Cheque especial e rotativo do cartão custam muito mais do que qualquer desconto.</div>
+      <div><b>Vai usar a reserva de emergência?</b>Só se ela continuar cobrindo ao menos três meses de despesas depois do pagamento.</div>
+    </div>
+  </div>
+</section>
+
+<section id="planilha" style="padding-top:0">
+  <div class="wrap">
+    <div class="kit">
+      <div>
+        <span class="selo">Planilha pronta para usar</span>
+        <h2 style="margin-top:10px">Planilha Ano no Azul 2027: o orçamento do ano inteiro em um arquivo</h2>
+        <p style="color:#d3e3fb;margin:6px 0 0">Você lança o que entra e o que sai; ela mostra para onde o dinheiro foi e quanto sobra. Funciona no Excel, Google Planilhas e LibreOffice.</p>
+        <ul>
+          <li>Painel do ano com saldo mês a mês e alerta quando o gasto passa do planejado</li>
+          <li>Contas anuais (IPVA, IPTU, seguro, escola) com a parcela mensal para guardar</li>
+          <li>Comparador “à vista ou parcelado” para até 10 contas de uma vez</li>
+          <li>Plano para quitar dívidas, da mais cara para a mais barata</li>
+          <li>Metas e reserva de emergência com acompanhamento</li>
+          <li>Guia rápido em PDF: 30 minutos para organizar o ano</li>
+        </ul>
+      </div>
+      <div class="preco">
+        <s id="kitDe"></s>
+        <div class="valor" id="kitPreco"></div>
+        <small>Pagamento único. Download imediato.</small>
+        <a class="btn btn-amarelo" id="kitBtn" href="#planilha">Quero a planilha</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <h2>Perguntas frequentes</h2>
+    <p class="sub">Respostas curtas para as dúvidas de todo janeiro.</p>
+    <details><summary>Vale a pena pagar o IPVA 2027 à vista?</summary><p>Depende do desconto do seu estado e de onde o seu dinheiro está. Com a Selic em 13,75% ao ano, uma aplicação que paga 100% do CDI rende cerca de 0,83% ao mês depois do imposto de renda. Em um parcelamento de 5 vezes com a primeira parcela agora, isso equivale a um desconto de cerca de 1,6%. Desconto maior que isso: à vista compensa. Menor: parcelar e deixar o dinheiro rendendo sai na frente, por pouco.</p></details>
+    <details><summary>E se o meu dinheiro está na poupança?</summary><p>A poupança rende em torno de 0,67% ao mês (0,5% mais a TR, que varia). Nesse caso o ponto de equilíbrio cai para perto de 1,3% em 5 parcelas, e quase todo desconto à vista vale a pena.</p></details>
+    <details><summary>Não tenho o dinheiro todo. Pego empréstimo para aproveitar o desconto?</summary><p>Quase nunca. Um desconto de 3% em 5 parcelas equivale a uma taxa de cerca de 1,5% ao mês. Crédito pessoal, cheque especial e rotativo do cartão costumam custar bem mais que isso. Parcele sem juros e pague em dia.</p></details>
+    <details><summary>Posso parcelar o IPVA no cartão de crédito?</summary><p>Vários estados permitem, por empresas credenciadas, mas com juros e taxas da operadora. Esse parcelamento não é o “sem juros” do calendário oficial: peça o custo total antes de aceitar e compare com a calculadora usando a opção “Não tenho o valor todo agora”.</p></details>
+    <details><summary>Quanto das contas de janeiro cabe no orçamento?</summary><p>Não há número oficial. Como referência prática, se as contas extras do começo do ano passam de 30% da renda de um mês, vale dividir em mais meses e, a partir de fevereiro, guardar 1/11 do total por mês para chegar a janeiro de 2028 com o dinheiro separado.</p></details>
+    <details><summary>Esta calculadora é oficial?</summary><p>Não. Este é um site independente, sem ligação com governos, Detran ou secretarias da Fazenda. As contas são estimativas para ajudar na decisão e não substituem a guia oficial do imposto nem orientação financeira profissional.</p></details>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p><b>Contas de Janeiro</b> é uma ferramenta independente e gratuita. Não é um site do governo. Os rendimentos são estimativas: a taxa de juros muda a cada reunião do Copom (a próxima é em 26 e 27 de janeiro de 2027) e o resultado passado não garante o futuro.</p>
+    <p>Fontes consultadas em 1º/01/2027:</p>
+    <ul class="fontes">
+      <li><a href="https://www.bcb.gov.br/controleinflacao/historicotaxasjuros" rel="noopener">Banco Central: histórico da taxa Selic</a> (13,75% ao ano desde a reunião de 9/12/2026)</li>
+      <li><a href="https://www.tribunapr.com.br/noticias/parana/parana-libera-nesta-sexta-guias-ipva-2027-com-opcao-desconto/" rel="noopener">Tribuna do Paraná: guias do IPVA 2027 com 6% de desconto</a></li>
+      <li><a href="https://www.terra.com.br/mobilidade/carros/ipva-2027-veja-quais-estados-oferecem-descontos-no-pagamento-antecipado,7158bc05c0277a07d9edd6329cbb553c3kp034am.html" rel="noopener">Terra: estados com desconto no IPVA 2027</a></li>
+      <li><a href="https://www.tupi.fm/economia/ipva-2027-calendario-estados-desconto-a-vista" rel="noopener">Super Rádio Tupi: calendário do IPVA 2027 por estado</a></li>
+    </ul>
+    <p><a href="../">Ver todas as ferramentas</a> · <a href="../mei-2027/">MEI 2027</a></p>
+    <p id="redes"></p>
+  </div>
+</footer>
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Vale a pena pagar o IPVA 2027 à vista?","acceptedAnswer":{"@type":"Answer","text":"Depende do desconto do estado e de onde o dinheiro está aplicado. Com a Selic em 13,75% ao ano, uma aplicação de 100% do CDI rende cerca de 0,83% ao mês líquido; em 5 parcelas com a primeira à vista, isso equivale a um desconto de cerca de 1,6%. Desconto maior que isso favorece o pagamento à vista."}},
+{"@type":"Question","name":"Devo pegar empréstimo para pagar o IPVA à vista com desconto?","acceptedAnswer":{"@type":"Answer","text":"Quase nunca. Um desconto de 3% em 5 parcelas equivale a uma taxa de cerca de 1,5% ao mês, menos do que costuma custar o crédito pessoal, o cheque especial ou o rotativo do cartão."}},
+{"@type":"Question","name":"Quanto guardar por mês para as contas de janeiro de 2028?","acceptedAnswer":{"@type":"Answer","text":"Some as contas do começo do ano e divida por 11: guardando esse valor de fevereiro a dezembro, o dinheiro estará separado em janeiro."}}
+]}
+</script>
+<script src="../config.js"></script>
+<script>
+// Premissas. Ajuste aqui quando a Selic mudar.
+var PREMISSAS = {
+  selicAno: 13.75,        // % ao ano, Copom de 9/12/2026
+  cdiAno: 13.65,          // CDI costuma ficar 0,10 ponto abaixo da Selic
+  irCurto: 0.225,         // IR de aplicações resgatadas em até 180 dias
+  poupancaMes: 0.67       // estimativa: 0,5% + TR
+};
+var UFS = [
+  ["São Paulo", "3% em janeiro", "5 parcelas, sem desconto", 3, 5],
+  ["Paraná", "6%", "5 parcelas", 6, 5],
+  ["Rio de Janeiro", "3%", "3 parcelas", 3, 3],
+  ["Minas Gerais", "3% (mais 3% do Bom Pagador, se tiver direito)", "Confira na Sefaz", 3, 0],
+  ["Rio Grande do Sul", "3% até 29/01, 2% em fevereiro, 1% em março", "Confira na Sefaz", 3, 0],
+  ["Bahia", "15% até 12/02; depois 8%", "Confira na Sefaz", 15, 0],
+  ["Pernambuco", "7%", "Confira na Sefaz", 7, 0],
+  ["Santa Catarina", "Sem desconto geral", "Confira na Sefaz", 0, 0]
+];
+var $ = function(id){ return document.getElementById(id); };
+var brl = function(v){ return v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"}); };
+var pct = function(v, casas){ return v.toLocaleString("pt-BR",{minimumFractionDigits:casas,maximumFractionDigits:casas}) + "%"; };
+var num = function(id){ var v = parseFloat($(id).value); return isFinite(v) && v > 0 ? v : 0; };
+var arred = function(v){ return Math.round(v * 100) / 100; };
+
+function cdiLiquidoMes(){
+  var bruto = Math.pow(1 + PREMISSAS.cdiAno / 100, 1 / 12) - 1;
+  return arred(bruto * (1 - PREMISSAS.irCurto) * 100);
+}
+// Valor de hoje das parcelas, descontadas à taxa mensal r (decimal).
+function valorPresente(total, n, primeira, r){
+  var p = total / n, soma = 0;
+  for (var k = 0; k < n; k++) soma += p / Math.pow(1 + r, k + primeira);
+  return soma;
+}
+// Taxa mensal em que pagar à vista e parcelar dão no mesmo.
+function taxaEquivalente(total, vista, n, primeira){
+  if (vista >= total) return 0;
+  var a = 0, b = 5;
+  for (var i = 0; i < 80; i++) {
+    var m = (a + b) / 2;
+    if (valorPresente(total, n, primeira, m) > vista) a = m; else b = m;
+  }
+  return (a + b) / 2;
+}
+
+function ajustaTaxa(){
+  var onde = $("avOnde").value, campo = $("avTaxa"), dica = $("avTaxaDica"), rot = $("avTaxaRot");
+  rot.textContent = onde === "sem" ? "Juros do crédito que usaria, ao mês (%)" : "Rendimento líquido ao mês (%)";
+  if (onde === "cdi") { campo.value = cdiLiquidoMes().toFixed(2); dica.textContent = "CDI de " + pct(PREMISSAS.cdiAno, 2) + " ao ano, já com 22,5% de imposto de renda (resgate em até 6 meses). Estimativa."; }
+  else if (onde === "poupanca") { campo.value = PREMISSAS.poupancaMes.toFixed(2); dica.textContent = "Estimativa: 0,5% ao mês mais a TR. A poupança não paga imposto de renda."; }
+  else if (onde === "zero") { campo.value = "0"; dica.textContent = "Dinheiro parado não rende: qualquer desconto é ganho."; }
+  else if (onde === "sem") { campo.value = "4.00"; dica.textContent = "Custo do empréstimo, cheque especial ou cartão que você usaria para pagar à vista. Veja a taxa no app do seu banco."; }
+  else { dica.textContent = "Digite quanto a sua aplicação rende por mês, já sem o imposto."; }
+  calcVista();
+}
+
+function calcVista(){
+  var total = num("avValor"), desc = Math.min(num("avDesc"), 99) / 100;
+  var n = Math.min(Math.max(parseInt($("avParc").value, 10) || 2, 2), 24);
+  var primeira = parseInt($("avPrimeira").value, 10);
+  var onde = $("avOnde").value, r = num("avTaxa") / 100;
+  var vista = arred(total * (1 - desc)), parcela = arred(total / n);
+  var equiv = taxaEquivalente(total, vista, n, primeira);
+  var hoje = valorPresente(total, n, primeira, r);
+  var descEquilibrio = total > 0 ? (1 - hoje / total) : 0;
+  var linhas = [
+    ["À vista com " + pct(desc * 100, 1) + " de desconto", brl(vista)],
+    ["Parcelado: " + n + " x " + brl(parcela), brl(total)],
+    ["Desconto em reais", brl(arred(total - vista))],
+    ["O desconto equivale a render", pct(equiv * 100, 2) + " ao mês"]
+  ];
+  var veredito, aviso, nivel = "ok";
+  if (total === 0) {
+    veredito = "Informe o valor"; aviso = "Digite o valor cheio da conta para comparar.";
+  } else if (onde === "sem") {
+    $("avRot").textContent = "Sem o valor todo em mãos";
+    if (r > equiv + 0.00005) {
+      veredito = "Parcelar";
+      aviso = "O crédito custaria " + pct(r * 100, 2) + " ao mês e o desconto só equivale a " + pct(equiv * 100, 2) + " ao mês. Não pegue dinheiro emprestado para pagar à vista: parcele sem juros e pague em dia.";
+      nivel = "atencao";
+    } else {
+      veredito = "À vista";
+      aviso = "O desconto equivale a " + pct(equiv * 100, 2) + " ao mês, mais do que o custo do crédito informado. Só vale se as parcelas do empréstimo couberem com folga no orçamento.";
+    }
+  } else {
+    $("avRot").textContent = "Melhor opção";
+    var ganho = arred(hoje - vista);
+    linhas.push(["Para pagar as parcelas, precisaria ter hoje", brl(arred(hoje))]);
+    linhas.push(["Desconto mínimo para o à vista compensar", pct(descEquilibrio * 100, 2)]);
+    if (Math.abs(ganho) < 1) {
+      veredito = "Tanto faz";
+      aviso = "A diferença é menor que R$ 1,00. Escolha o que for mais prático para você.";
+    } else if (ganho > 0) {
+      veredito = "À vista";
+      aviso = "Pagar à vista deixa você " + brl(ganho) + " na frente, em dinheiro de hoje, em relação a parcelar e deixar o valor aplicado.";
+    } else {
+      veredito = "Parcelar";
+      aviso = "Parcelar e deixar o dinheiro rendendo deixa você " + brl(-ganho) + " na frente. Só funciona se o dinheiro ficar mesmo aplicado e as parcelas forem pagas em dia.";
+      nivel = "atencao";
+    }
+  }
+  if (onde !== "sem") $("avRot").textContent = "Melhor opção";
+  $("avVeredito").textContent = veredito;
+  $("avTabela").innerHTML = linhas.map(function(l){ return "<tr><td>" + l[0] + "</td><td>" + l[1] + "</td></tr>"; }).join("");
+  $("avAviso").className = "aviso " + nivel;
+  $("avAviso").textContent = aviso;
+}
+
+function calcPlano(){
+  var total = arred(num("plIpva") + num("plIptu") + num("plEscola") + num("plSeguro") + num("plFesta") + num("plOutras"));
+  var renda = num("plRenda"), meses = parseInt($("plMeses").value, 10), reserva = num("plReserva");
+  var falta = Math.max(arred(total - reserva), 0);
+  var porMes = arred(falta / meses);
+  var peso = renda > 0 ? porMes / renda : 0;
+  var guardar = arred(total / 11);
+  $("plTotal").textContent = brl(total);
+  var linhas = [
+    ["Já guardado", brl(Math.min(reserva, total))],
+    ["Falta pagar", brl(falta)],
+    ["Por mês, em " + meses + (meses === 1 ? " mês" : " meses"), brl(porMes)],
+    ["Peso na renda mensal", renda > 0 ? pct(peso * 100, 1) : "informe a renda"],
+    ["Para 2028: guardar de fevereiro a dezembro", brl(guardar) + " por mês"]
+  ];
+  $("plTabela").innerHTML = linhas.map(function(l){ return "<tr><td>" + l[0] + "</td><td>" + l[1] + "</td></tr>"; }).join("");
+  var barra = $("plBarra"), aviso = $("plAviso"), nivel = "ok", texto;
+  barra.style.width = Math.min(peso * 100 / 0.5, 100) + "%";
+  if (total === 0) texto = "Preencha as contas para ver o plano.";
+  else if (falta === 0) texto = "Você já tem tudo separado. Use a calculadora acima para ver onde vale pegar o desconto à vista.";
+  else if (renda === 0) texto = "Informe a renda para ver o peso das contas no mês.";
+  else if (peso > 0.30) { nivel = "perigo"; texto = "As contas levam mais de 30% da renda por mês nesse prazo. Divida em mais meses, use os parcelamentos sem juros e segure gastos que podem esperar."; }
+  else if (peso > 0.15) { nivel = "atencao"; texto = "Cabe, mas aperta: entre 15% e 30% da renda. Corte um gasto variável nesses meses para não cair no cartão."; }
+  else texto = "Cabe no orçamento nesse prazo. Onde houver desconto bom à vista, vale adiantar.";
+  barra.className = nivel === "ok" ? "" : nivel;
+  aviso.className = "aviso " + nivel; aviso.textContent = texto;
+}
+
+function montaUfs(){
+  $("ufCorpo").innerHTML = UFS.map(function(u, i){
+    return "<tr><td><b>" + u[0] + "</b></td><td>" + u[1] + "</td><td>" + u[2] + "</td><td><button type='button' data-uf='" + i + "'>Usar</button></td></tr>";
+  }).join("");
+  $("ufCorpo").addEventListener("click", function(e){
+    var b = e.target.closest("button"); if (!b) return;
+    var u = UFS[parseInt(b.getAttribute("data-uf"), 10)];
+    $("avConta").selectedIndex = 0; $("avDesc").value = u[3];
+    if (u[4]) $("avParc").value = u[4];
+    calcVista();
+    $("vista").scrollIntoView();
+  });
+}
+
+(function(){
+  ["avValor","avDesc","avParc","avPrimeira","avTaxa","avConta"].forEach(function(id){ $(id).addEventListener("input", calcVista); });
+  $("avTaxa").addEventListener("input", function(){ if ($("avOnde").value !== "sem") { $("avOnde").value = "outro"; $("avTaxaDica").textContent = "Digite quanto a sua aplicação rende por mês, já sem o imposto."; } });
+  $("avOnde").addEventListener("change", ajustaTaxa);
+  ["plIpva","plIptu","plEscola","plSeguro","plFesta","plOutras","plRenda","plMeses","plReserva"].forEach(function(id){ $(id).addEventListener("input", calcPlano); });
+  montaUfs(); ajustaTaxa(); calcPlano();
+
+  var S = window.SITE || {};
+  $("kitPreco").textContent = S.precoPlanilhaAnoAzul || "";
+  $("kitDe").textContent = S.precoPlanilhaAnoAzulDe ? "de " + S.precoPlanilhaAnoAzulDe + " por" : "";
+  var btn = $("kitBtn");
+  if (S.checkoutPlanilhaAnoAzul) {
+    btn.href = S.checkoutPlanilhaAnoAzul; btn.target = "_blank"; btn.rel = "noopener";
+  } else {
+    btn.textContent = "Em breve"; btn.setAttribute("aria-disabled", "true"); btn.style.opacity = ".65"; btn.style.pointerEvents = "none";
+  }
+  var redes = [["instagram", "Instagram"], ["tiktok", "TikTok"], ["youtube", "YouTube"]]
+    .filter(function(r){ return S[r[0]]; })
+    .map(function(r){ return "<a href='" + S[r[0]] + "' rel='noopener'>" + r[1] + "</a>"; });
+  $("redes").innerHTML = redes.length ? "Siga: " + redes.join(" · ") : "";
+})();
+</script>
+</body>
+</html>
