@@ -10,12 +10,12 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <link rel="canonical" href="https://migueljrbr.github.io/ferramentas/mei-2027/">
-<meta name="theme-color" content="#0b5d3b">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b5d3b'/%3E%3Ctext x='32' y='43' font-size='30' font-family='Arial' font-weight='700' text-anchor='middle' fill='%23ffd34d'%3EM%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#0b1f4b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1f4b'/%3E%3Ctext x='32' y='43' font-size='30' font-family='Arial' font-weight='700' text-anchor='middle' fill='%2338bdf8'%3EM%3C/text%3E%3C/svg%3E">
 <style>
 :root{
-  --verde:#0b5d3b; --verde-2:#0f7a4d; --verde-claro:#e7f4ec; --amarelo:#ffd34d;
-  --tinta:#14231b; --texto:#33443b; --suave:#64756b; --linha:#d9e4dc; --fundo:#f6f9f6; --branco:#fff;
+  --verde:#0b1f4b; --verde-2:#1667d9; --verde-claro:#e8f1fd; --amarelo:#38bdf8;
+  --tinta:#0f1b33; --texto:#36435a; --suave:#61708a; --linha:#d6e0ef; --fundo:#f5f8fc; --branco:#fff;
   --alerta:#b45309; --alerta-bg:#fff4dd; --perigo:#b42318; --perigo-bg:#fdeceb;
   --raio:14px;
 }
@@ -29,15 +29,15 @@ header.topo{background:var(--verde);color:#fff}
 .marca{font-weight:800;letter-spacing:-.02em;color:#fff;text-decoration:none;font-size:18px}
 .marca span{color:var(--amarelo)}
 .nav nav{display:flex;gap:16px;flex-wrap:wrap}
-.nav nav a{color:#d6eadf;text-decoration:none;font-size:14px}
+.nav nav a{color:#d3e3fb;text-decoration:none;font-size:14px}
 .nav nav a:hover{color:#fff}
 .hero{padding:34px 0 46px}
-.selo{display:inline-block;background:rgba(255,211,77,.16);color:var(--amarelo);border:1px solid rgba(255,211,77,.4);padding:4px 10px;border-radius:99px;font-size:13px;font-weight:600}
+.selo{display:inline-block;background:rgba(56,189,248,.16);color:var(--amarelo);border:1px solid rgba(56,189,248,.4);padding:4px 10px;border-radius:99px;font-size:13px;font-weight:600}
 h1{font-size:clamp(28px,5.2vw,44px);line-height:1.1;letter-spacing:-.03em;margin:14px 0 12px;color:#fff}
-.hero p{max-width:640px;color:#d6eadf;font-size:18px;margin:0 0 22px}
+.hero p{max-width:640px;color:#d3e3fb;font-size:18px;margin:0 0 22px}
 .atalhos{display:flex;gap:10px;flex-wrap:wrap}
 .btn{display:inline-block;border:0;border-radius:10px;padding:12px 18px;font-weight:700;font-size:15px;text-decoration:none;cursor:pointer;font-family:inherit}
-.btn-amarelo{background:var(--amarelo);color:#3b2a00}
+.btn-amarelo{background:var(--amarelo);color:#06203f}
 .btn-vazado{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.45)}
 .btn-verde{background:var(--verde);color:#fff}
 .btn[disabled]{opacity:.6;cursor:not-allowed}
@@ -55,31 +55,31 @@ h2{font-size:clamp(22px,3.6vw,30px);letter-spacing:-.02em;color:var(--tinta);mar
 label{display:block;font-size:14px;font-weight:600;color:var(--tinta);margin:0 0 6px}
 .campo{margin-bottom:14px}
 .dica{font-size:12.5px;color:var(--suave);font-weight:400;margin-top:4px}
-input,select{width:100%;padding:11px 12px;border:1px solid #c3d2c8;border-radius:10px;font-size:16px;font-family:inherit;background:#fff;color:var(--tinta)}
+input,select{width:100%;padding:11px 12px;border:1px solid #c2cfe2;border-radius:10px;font-size:16px;font-family:inherit;background:#fff;color:var(--tinta)}
 input:focus,select:focus{outline:2px solid var(--verde-2);outline-offset:1px;border-color:var(--verde-2)}
 .resultado{background:var(--verde-claro);border-radius:12px;padding:18px}
 .resultado .rot{font-size:13px;color:var(--suave);font-weight:600;text-transform:uppercase;letter-spacing:.04em}
 .resultado .grande{font-size:38px;font-weight:800;color:var(--verde);letter-spacing:-.03em;line-height:1.1;margin:2px 0 10px;font-variant-numeric:tabular-nums}
 table{width:100%;border-collapse:collapse;font-size:14.5px}
-td,th{padding:7px 0;border-bottom:1px solid rgba(11,93,59,.14);text-align:left}
+td,th{padding:7px 0;border-bottom:1px solid rgba(11,31,75,.14);text-align:left}
 td:last-child,th:last-child{text-align:right;font-variant-numeric:tabular-nums}
 tr:last-child td{border-bottom:0}
 .aviso{border-radius:10px;padding:11px 13px;font-size:14px;margin-top:12px}
-.aviso.ok{background:#dff3e6;color:#0b5d3b}
+.aviso.ok{background:#e1effe;color:#0b1f4b}
 .aviso.atencao{background:var(--alerta-bg);color:var(--alerta)}
 .aviso.perigo{background:var(--perigo-bg);color:var(--perigo)}
-.barra{height:12px;background:#cfe1d5;border-radius:99px;overflow:hidden;margin:8px 0 12px}
+.barra{height:12px;background:#cddcf2;border-radius:99px;overflow:hidden;margin:8px 0 12px}
 .barra i{display:block;height:100%;background:var(--verde-2);border-radius:99px;width:0;transition:width .25s}
 .barra i.atencao{background:#d97706}.barra i.perigo{background:var(--perigo)}
-.kit{background:linear-gradient(135deg,#0b5d3b,#10784c);color:#fff;border-radius:18px;padding:28px;display:grid;gap:22px;grid-template-columns:1.3fr 1fr;align-items:center}
+.kit{background:linear-gradient(135deg,#0b1f4b,#1667d9);color:#fff;border-radius:18px;padding:28px;display:grid;gap:22px;grid-template-columns:1.3fr 1fr;align-items:center}
 @media (max-width:760px){.kit{grid-template-columns:1fr}}
 .kit h2{color:#fff}
-.kit ul{margin:12px 0 0;padding-left:20px;color:#d6eadf}
+.kit ul{margin:12px 0 0;padding-left:20px;color:#d3e3fb}
 .kit li{margin-bottom:6px}
 .preco{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:14px;padding:20px;text-align:center}
-.preco s{color:#b9d6c6;font-size:15px}
+.preco s{color:#b3cdf2;font-size:15px}
 .preco .valor{font-size:40px;font-weight:800;color:var(--amarelo);letter-spacing:-.03em;line-height:1.1}
-.preco small{display:block;color:#d6eadf;margin:6px 0 14px}
+.preco small{display:block;color:#d3e3fb;margin:6px 0 14px}
 .preco .btn{width:100%}
 details{background:var(--branco);border:1px solid var(--linha);border-radius:12px;padding:14px 16px;margin-bottom:10px}
 summary{font-weight:700;color:var(--tinta);cursor:pointer}
@@ -87,9 +87,9 @@ details p{margin:10px 0 0}
 .cal{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
 .cal div{background:var(--branco);border:1px solid var(--linha);border-radius:10px;padding:10px 12px;font-size:14px}
 .cal b{display:block;color:var(--tinta)}
-.cal .dasn{border-color:#e8b931;background:#fffaf0}
-footer{background:#10231a;color:#a9bdb1;font-size:13.5px;padding:26px 0 40px;margin-top:20px}
-footer a{color:#cfe1d5}
+.cal .dasn{border-color:#38bdf8;background:#f0f8ff}
+footer{background:#0a1530;color:#a3b4d1;font-size:13.5px;padding:26px 0 40px;margin-top:20px}
+footer a{color:#cddcf2}
 .fontes li{margin-bottom:4px}
 </style>
 </head>
@@ -265,7 +265,7 @@ footer a{color:#cfe1d5}
       <div>
         <span class="selo">Planilha pronta para usar</span>
         <h2 style="margin-top:10px">Kit MEI 2027: controle o ano inteiro em uma planilha</h2>
-        <p style="color:#d6eadf;margin:6px 0 0">Você lança as vendas e ela faz o resto. Funciona no Excel, Google Planilhas e LibreOffice.</p>
+        <p style="color:#d3e3fb;margin:6px 0 0">Você lança as vendas e ela faz o resto. Funciona no Excel, Google Planilhas e LibreOffice.</p>
         <ul>
           <li>Painel com o limite de R$ 110 mil e alerta antes de estourar</li>
           <li>Relatório Mensal de Receitas Brutas preenchido sozinho</li>
