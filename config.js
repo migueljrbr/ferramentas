@@ -2,7 +2,7 @@
 window.SITE = {
   // Link de checkout do "Kit MEI 2027" (Kiwify, Hotmart, Cakto, Mercado Pago...).
   // Enquanto estiver vazio, o botão de compra mostra "Em breve".
-  checkoutKitMei: "",
+  checkoutKitMei: "https://pay.hotmart.com/U109346134P",
   precoKitMei: "R$ 27,00",
   precoKitMeiDe: "R$ 47,00",
   // Redes para divulgação (deixe vazio para esconder)
