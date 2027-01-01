@@ -6,7 +6,7 @@ window.SITE = {
   precoKitMei: "R$ 27,00",
   precoKitMeiDe: "R$ 47,00",
   // Redes para divulgação (deixe vazio para esconder)
-  instagram: "",
+  instagram: "https://www.instagram.com/memia2027/",
   tiktok: "",
-  youtube: ""
+  youtube: "https://www.youtube.com/@MeMIA2027"
 };
