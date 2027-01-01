@@ -1,5 +1,8 @@
 // Configuração central do site. Edite só este arquivo para ligar a monetização.
 window.SITE = {
+  // Passe M&M IA 2027 (produto único). Quando preenchido, todos os botões de compra do site apontam para ele.
+  checkoutPasse: "",
+  precoPasse: "R$ 37,00",
   // Link de checkout do "Kit MEI 2027" (Kiwify, Hotmart, Cakto, Mercado Pago...).
   // Enquanto estiver vazio, o botão de compra mostra "Em breve".
   checkoutKitMei: "https://pay.hotmart.com/U109346134P",

@@ -278,7 +278,7 @@ footer a{color:#cddcf2}
       <div class="preco">
         <s id="kitDe"></s>
         <div class="valor" id="kitPreco"></div>
-        <small>Pagamento único. Download imediato.</small>
+        <small id="kitNota">Pagamento único. Download imediato.</small>
         <a class="btn btn-amarelo" id="kitBtn" href="#kit">Quero o Kit MEI 2027</a>
       </div>
     </div>
@@ -475,11 +475,13 @@ function montar(){
   $("resumoDas").textContent = brl(valorDas("geral", "comercio", REGRAS.salarioMinimo, true).total);
 
   var S = window.SITE || {};
-  $("kitPreco").textContent = S.precoKitMei || "";
-  $("kitDe").textContent = S.precoKitMeiDe ? "de " + S.precoKitMeiDe + " por" : "";
+  var passe = !!S.checkoutPasse, link = S.checkoutPasse || S.checkoutKitMei;
+  $("kitPreco").textContent = (passe ? S.precoPasse : S.precoKitMei) || "";
+  $("kitDe").textContent = !passe && S.precoKitMeiDe ? "de " + S.precoKitMeiDe + " por" : "";
   var btn = $("kitBtn");
-  if (S.checkoutKitMei) {
-    btn.href = S.checkoutKitMei; btn.target = "_blank"; btn.rel = "noopener";
+  if (passe) { $("kitNota").textContent = "Passe M&M IA 2027: este kit e todas as outras planilhas, mais as novas do ano. Pagamento único."; btn.textContent = "Quero o Passe 2027"; }
+  if (link) {
+    btn.href = link; btn.target = "_blank"; btn.rel = "noopener";
   } else {
     btn.textContent = "Em breve"; btn.setAttribute("aria-disabled", "true"); btn.style.opacity = ".65"; btn.style.pointerEvents = "none";
   }

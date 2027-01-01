@@ -285,7 +285,7 @@ footer a{color:#cddcf2}
       <div class="preco">
         <s id="kitDe"></s>
         <div class="valor" id="kitPreco"></div>
-        <small>Pagamento único. Download imediato.</small>
+        <small id="kitNota">Pagamento único. Download imediato.</small>
         <a class="btn btn-amarelo" id="kitBtn" href="#planilha">Quero a planilha</a>
       </div>
     </div>
@@ -486,11 +486,13 @@ function montaUfs(){
   montaUfs(); ajustaTaxa(); calcPlano();
 
   var S = window.SITE || {};
-  $("kitPreco").textContent = S.precoPlanilhaAnoAzul || "";
-  $("kitDe").textContent = S.precoPlanilhaAnoAzulDe ? "de " + S.precoPlanilhaAnoAzulDe + " por" : "";
+  var passe = !!S.checkoutPasse, link = S.checkoutPasse || S.checkoutPlanilhaAnoAzul;
+  $("kitPreco").textContent = (passe ? S.precoPasse : S.precoPlanilhaAnoAzul) || "";
+  $("kitDe").textContent = !passe && S.precoPlanilhaAnoAzulDe ? "de " + S.precoPlanilhaAnoAzulDe + " por" : "";
   var btn = $("kitBtn");
-  if (S.checkoutPlanilhaAnoAzul) {
-    btn.href = S.checkoutPlanilhaAnoAzul; btn.target = "_blank"; btn.rel = "noopener";
+  if (passe) { $("kitNota").textContent = "Passe M&M IA 2027: esta planilha e todas as outras, mais as novas do ano. Pagamento único."; btn.textContent = "Quero o Passe 2027"; }
+  if (link) {
+    btn.href = link; btn.target = "_blank"; btn.rel = "noopener";
   } else {
     btn.textContent = "Em breve"; btn.setAttribute("aria-disabled", "true"); btn.style.opacity = ".65"; btn.style.pointerEvents = "none";
   }
