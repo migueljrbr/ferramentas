@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MEI 2027: calculadora do DAS, novo limite de R$ 110 mil e preço por hora</title>
+<meta name="description" content="Calculadoras gratuitas para o MEI em 2027: valor do DAS com o salário mínimo de R$ 1.743, quanto ainda pode faturar no novo limite de R$ 110 mil e quanto cobrar por hora. Sem cadastro.">
+<meta property="og:title" content="MEI 2027: DAS, novo limite de R$ 110 mil e preço por hora">
+<meta property="og:description" content="Três calculadoras gratuitas e o resumo do que mudou para o MEI em 2027. Sem cadastro.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<link rel="canonical" href="https://migueljrbr.github.io/ferramentas/mei-2027/">
+<meta name="theme-color" content="#0b5d3b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b5d3b'/%3E%3Ctext x='32' y='43' font-size='30' font-family='Arial' font-weight='700' text-anchor='middle' fill='%23ffd34d'%3EM%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --verde:#0b5d3b; --verde-2:#0f7a4d; --verde-claro:#e7f4ec; --amarelo:#ffd34d;
+  --tinta:#14231b; --texto:#33443b; --suave:#64756b; --linha:#d9e4dc; --fundo:#f6f9f6; --branco:#fff;
+  --alerta:#b45309; --alerta-bg:#fff4dd; --perigo:#b42318; --perigo-bg:#fdeceb;
+  --raio:14px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--texto);background:var(--fundo);line-height:1.55;font-size:16px}
+a{color:var(--verde-2)}
+.wrap{max-width:980px;margin:0 auto;padding:0 18px}
+header.topo{background:var(--verde);color:#fff}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0;gap:12px}
+.marca{font-weight:800;letter-spacing:-.02em;color:#fff;text-decoration:none;font-size:18px}
+.marca span{color:var(--amarelo)}
+.nav nav{display:flex;gap:16px;flex-wrap:wrap}
+.nav nav a{color:#d6eadf;text-decoration:none;font-size:14px}
+.nav nav a:hover{color:#fff}
+.hero{padding:34px 0 46px}
+.selo{display:inline-block;background:rgba(255,211,77,.16);color:var(--amarelo);border:1px solid rgba(255,211,77,.4);padding:4px 10px;border-radius:99px;font-size:13px;font-weight:600}
+h1{font-size:clamp(28px,5.2vw,44px);line-height:1.1;letter-spacing:-.03em;margin:14px 0 12px;color:#fff}
+.hero p{max-width:640px;color:#d6eadf;font-size:18px;margin:0 0 22px}
+.atalhos{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-block;border:0;border-radius:10px;padding:12px 18px;font-weight:700;font-size:15px;text-decoration:none;cursor:pointer;font-family:inherit}
+.btn-amarelo{background:var(--amarelo);color:#3b2a00}
+.btn-vazado{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.45)}
+.btn-verde{background:var(--verde);color:#fff}
+.btn[disabled]{opacity:.6;cursor:not-allowed}
+section{padding:38px 0}
+h2{font-size:clamp(22px,3.6vw,30px);letter-spacing:-.02em;color:var(--tinta);margin:0 0 6px;line-height:1.2}
+.sub{color:var(--suave);margin:0 0 20px}
+.grade{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.mudou{background:var(--branco);border:1px solid var(--linha);border-radius:var(--raio);padding:16px}
+.mudou b.num{display:block;font-size:24px;color:var(--verde);letter-spacing:-.02em}
+.mudou h3{margin:2px 0 6px;font-size:15px;color:var(--tinta)}
+.mudou p{margin:0;font-size:14px;color:var(--suave)}
+.cartao{background:var(--branco);border:1px solid var(--linha);border-radius:var(--raio);padding:22px;box-shadow:0 1px 2px rgba(20,35,27,.04)}
+.calc{display:grid;gap:22px;grid-template-columns:1fr 1fr;align-items:start}
+@media (max-width:760px){.calc{grid-template-columns:1fr}}
+label{display:block;font-size:14px;font-weight:600;color:var(--tinta);margin:0 0 6px}
+.campo{margin-bottom:14px}
+.dica{font-size:12.5px;color:var(--suave);font-weight:400;margin-top:4px}
+input,select{width:100%;padding:11px 12px;border:1px solid #c3d2c8;border-radius:10px;font-size:16px;font-family:inherit;background:#fff;color:var(--tinta)}
+input:focus,select:focus{outline:2px solid var(--verde-2);outline-offset:1px;border-color:var(--verde-2)}
+.resultado{background:var(--verde-claro);border-radius:12px;padding:18px}
+.resultado .rot{font-size:13px;color:var(--suave);font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.resultado .grande{font-size:38px;font-weight:800;color:var(--verde);letter-spacing:-.03em;line-height:1.1;margin:2px 0 10px;font-variant-numeric:tabular-nums}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+td,th{padding:7px 0;border-bottom:1px solid rgba(11,93,59,.14);text-align:left}
+td:last-child,th:last-child{text-align:right;font-variant-numeric:tabular-nums}
+tr:last-child td{border-bottom:0}
+.aviso{border-radius:10px;padding:11px 13px;font-size:14px;margin-top:12px}
+.aviso.ok{background:#dff3e6;color:#0b5d3b}
+.aviso.atencao{background:var(--alerta-bg);color:var(--alerta)}
+.aviso.perigo{background:var(--perigo-bg);color:var(--perigo)}
+.barra{height:12px;background:#cfe1d5;border-radius:99px;overflow:hidden;margin:8px 0 12px}
+.barra i{display:block;height:100%;background:var(--verde-2);border-radius:99px;width:0;transition:width .25s}
+.barra i.atencao{background:#d97706}.barra i.perigo{background:var(--perigo)}
+.kit{background:linear-gradient(135deg,#0b5d3b,#10784c);color:#fff;border-radius:18px;padding:28px;display:grid;gap:22px;grid-template-columns:1.3fr 1fr;align-items:center}
+@media (max-width:760px){.kit{grid-template-columns:1fr}}
+.kit h2{color:#fff}
+.kit ul{margin:12px 0 0;padding-left:20px;color:#d6eadf}
+.kit li{margin-bottom:6px}
+.preco{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:14px;padding:20px;text-align:center}
+.preco s{color:#b9d6c6;font-size:15px}
+.preco .valor{font-size:40px;font-weight:800;color:var(--amarelo);letter-spacing:-.03em;line-height:1.1}
+.preco small{display:block;color:#d6eadf;margin:6px 0 14px}
+.preco .btn{width:100%}
+details{background:var(--branco);border:1px solid var(--linha);border-radius:12px;padding:14px 16px;margin-bottom:10px}
+summary{font-weight:700;color:var(--tinta);cursor:pointer}
+details p{margin:10px 0 0}
+.cal{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.cal div{background:var(--branco);border:1px solid var(--linha);border-radius:10px;padding:10px 12px;font-size:14px}
+.cal b{display:block;color:var(--tinta)}
+.cal .dasn{border-color:#e8b931;background:#fffaf0}
+footer{background:#10231a;color:#a9bdb1;font-size:13.5px;padding:26px 0 40px;margin-top:20px}
+footer a{color:#cfe1d5}
+.fontes li{margin-bottom:4px}
+</style>
+</head>
+<body>
+
+<header class="topo">
+  <div class="wrap">
+    <div class="nav">
+      <a class="marca" href="./">MEI<span>2027</span></a>
+      <nav>
+        <a href="#das">DAS</a>
+        <a href="#limite">Limite</a>
+        <a href="#preco">Preço por hora</a>
+        <a href="#kit">Kit MEI</a>
+      </nav>
+    </div>
+    <div class="hero">
+      <span class="selo">Atualizado em 1º de janeiro de 2027</span>
+      <h1>O MEI mudou em 2027.<br>Faça as contas em 1 minuto.</h1>
+      <p>Novo DAS com o salário mínimo de R$ 1.743, limite de faturamento de R$ 110 mil e novas regras de nota fiscal. Três calculadoras gratuitas, sem cadastro.</p>
+      <div class="atalhos">
+        <a class="btn btn-amarelo" href="#das">Calcular meu DAS</a>
+        <a class="btn btn-vazado" href="#limite">Quanto ainda posso faturar?</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section>
+  <div class="wrap">
+    <h2>O que mudou para o MEI em 2027</h2>
+    <p class="sub">Resumo do que vale a partir de janeiro. Confira sempre a guia oficial no Portal do Empreendedor.</p>
+    <div class="grade">
+      <div class="mudou"><b class="num">R$ 110 mil</b><h3>Novo limite anual</h3><p>O teto sobe de R$ 81 mil para R$ 110 mil em 2027 (média de R$ 9.166,67 por mês) e para R$ 140 mil em 2028.</p></div>
+      <div class="mudou"><b class="num" id="resumoDas">R$ 89,15</b><h3>DAS mais caro</h3><p>O INSS do MEI é 5% do salário mínimo, que foi para R$ 1.743. A guia também passa a ter R$ 1,00 de CBS/IBS.</p></div>
+      <div class="mudou"><b class="num">Nota fiscal</b><h3>Documento em toda venda</h3><p>Venda para CNPJ exige nota em cada operação. Para pessoa física, as regras novas permitem registro consolidado. Veja as perguntas abaixo.</p></div>
+      <div class="mudou"><b class="num">2 empregados</b><h3>Pode contratar mais</h3><p>O MEI passa a poder ter até dois empregados registrados, em vez de um.</p></div>
+      <div class="mudou"><b class="num">31 de maio</b><h3>Declaração anual</h3><p>A DASN-SIMEI com o faturamento de 2026 deve ser entregue até 31/05/2027, mesmo sem faturamento.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="das">
+  <div class="wrap">
+    <h2>Calculadora do DAS MEI 2027</h2>
+    <p class="sub">Quanto você vai pagar por mês, de acordo com a sua atividade.</p>
+    <div class="cartao calc">
+      <div>
+        <div class="campo">
+          <label for="dasTipo">Tipo de MEI</label>
+          <select id="dasTipo">
+            <option value="geral">MEI (geral)</option>
+            <option value="caminhoneiro">MEI Caminhoneiro</option>
+          </select>
+        </div>
+        <div class="campo">
+          <label for="dasAtiv">Atividade</label>
+          <select id="dasAtiv">
+            <option value="comercio">Comércio ou indústria</option>
+            <option value="servicos">Serviços</option>
+            <option value="ambos">Comércio e serviços</option>
+          </select>
+          <div class="dica" id="dasAtivDica">Vendedores e fabricantes pagam ICMS. Prestadores de serviço pagam ISS.</div>
+        </div>
+        <div class="campo">
+          <label for="dasMeses">Meses como MEI em 2027</label>
+          <select id="dasMeses"></select>
+          <div class="dica">Se abriu o CNPJ antes de 2027, deixe 12.</div>
+        </div>
+      </div>
+      <div class="resultado" aria-live="polite">
+        <div class="rot">DAS mensal em 2027</div>
+        <div class="grande" id="dasValor">R$ 89,15</div>
+        <table>
+          <tbody id="dasTabela"></tbody>
+        </table>
+        <div class="aviso atencao">Valor calculado pela regra em vigor. A primeira guia com o valor novo é a de janeiro, que vence em fevereiro. Confirme o valor no PGMEI antes de pagar.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="limite">
+  <div class="wrap">
+    <h2>Quanto ainda posso faturar em 2027?</h2>
+    <p class="sub">Acompanhe o limite para não ser desenquadrado do MEI sem perceber.</p>
+    <div class="cartao calc">
+      <div>
+        <div class="campo">
+          <label for="limAbertura">Quando você abriu o MEI?</label>
+          <select id="limAbertura"></select>
+          <div class="dica">Quem abre no meio do ano tem limite proporcional: R$ 9.166,67 por mês, contando o mês de abertura.</div>
+        </div>
+        <div class="campo">
+          <label for="limFat">Faturamento acumulado em 2027 (R$)</label>
+          <input id="limFat" type="number" inputmode="decimal" min="0" step="0.01" placeholder="Ex.: 32000">
+          <div class="dica">Some tudo o que vendeu, com ou sem nota. Não desconte despesas.</div>
+        </div>
+        <div class="campo">
+          <label for="limMes">Até qual mês você somou?</label>
+          <select id="limMes"></select>
+        </div>
+      </div>
+      <div class="resultado" aria-live="polite">
+        <div class="rot">Ainda pode faturar</div>
+        <div class="grande" id="limResta">R$ 110.000,00</div>
+        <div class="barra"><i id="limBarra"></i></div>
+        <table>
+          <tbody>
+            <tr><td>Seu limite em 2027</td><td id="limTotal"></td></tr>
+            <tr><td>Já usado</td><td id="limUsado"></td></tr>
+            <tr><td>Média mensal que ainda cabe</td><td id="limMedia"></td></tr>
+            <tr><td>Projeção até dezembro</td><td id="limProj"></td></tr>
+          </tbody>
+        </table>
+        <div class="aviso ok" id="limAviso">Informe o faturamento para ver a sua situação.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="preco">
+  <div class="wrap">
+    <h2>Quanto cobrar por hora sendo MEI</h2>
+    <p class="sub">O preço mínimo para pagar os custos, o DAS, as férias e ainda sobrar o que você quer ganhar.</p>
+    <div class="cartao calc">
+      <div>
+        <div class="campo">
+          <label for="prRenda">Quanto quer tirar por mês, limpo (R$)</label>
+          <input id="prRenda" type="number" inputmode="decimal" min="0" step="0.01" value="4000">
+        </div>
+        <div class="campo">
+          <label for="prCustos">Custos fixos do negócio por mês (R$)</label>
+          <input id="prCustos" type="number" inputmode="decimal" min="0" step="0.01" value="600">
+          <div class="dica">Internet, ferramentas, aluguel, transporte, contador. O DAS é somado automaticamente.</div>
+        </div>
+        <div class="campo">
+          <label for="prHoras">Horas de trabalho por semana</label>
+          <input id="prHoras" type="number" inputmode="decimal" min="1" max="100" step="1" value="40">
+        </div>
+        <div class="campo">
+          <label for="prFat">Quanto desse tempo é pago pelo cliente (%)</label>
+          <input id="prFat" type="number" inputmode="decimal" min="10" max="100" step="5" value="60">
+          <div class="dica">O resto vai para orçamento, atendimento, deslocamento e administração. Entre 50% e 70% é o mais comum.</div>
+        </div>
+        <div class="campo">
+          <label for="prFerias">Semanas sem trabalhar por ano</label>
+          <input id="prFerias" type="number" inputmode="decimal" min="0" max="20" step="1" value="4">
+          <div class="dica">Férias, feriados e dias doente. MEI não tem férias pagas.</div>
+        </div>
+      </div>
+      <div class="resultado" aria-live="polite">
+        <div class="rot">Preço mínimo por hora</div>
+        <div class="grande" id="prValor">R$ 0,00</div>
+        <table>
+          <tbody>
+            <tr><td>Precisa faturar por mês trabalhado</td><td id="prMes"></td></tr>
+            <tr><td>Faturamento no ano</td><td id="prAno"></td></tr>
+            <tr><td>Horas pagas por mês</td><td id="prHorasMes"></td></tr>
+            <tr><td>Diária de 8 horas</td><td id="prDia"></td></tr>
+          </tbody>
+        </table>
+        <div class="aviso ok" id="prAviso"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="kit">
+  <div class="wrap">
+    <div class="kit">
+      <div>
+        <span class="selo">Planilha pronta para usar</span>
+        <h2 style="margin-top:10px">Kit MEI 2027: controle o ano inteiro em uma planilha</h2>
+        <p style="color:#d6eadf;margin:6px 0 0">Você lança as vendas e ela faz o resto. Funciona no Excel, Google Planilhas e LibreOffice.</p>
+        <ul>
+          <li>Painel com o limite de R$ 110 mil e alerta antes de estourar</li>
+          <li>Relatório Mensal de Receitas Brutas preenchido sozinho</li>
+          <li>Números prontos para copiar na declaração anual (DASN-SIMEI)</li>
+          <li>Controle do DAS mês a mês, com vencimentos de 2027</li>
+          <li>Despesas, lucro real e calculadora de preço</li>
+          <li>Guia rápido em PDF com o que mudou em 2027</li>
+        </ul>
+      </div>
+      <div class="preco">
+        <s id="kitDe"></s>
+        <div class="valor" id="kitPreco"></div>
+        <small>Pagamento único. Download imediato.</small>
+        <a class="btn btn-amarelo" id="kitBtn" href="#kit">Quero o Kit MEI 2027</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Vencimentos do DAS em 2027</h2>
+    <p class="sub">A guia vence no dia 20 do mês seguinte. Quando cai em fim de semana, passa para o próximo dia útil. Feriados locais podem mudar a data.</p>
+    <div class="cal" id="calendario"></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Perguntas frequentes</h2>
+    <p class="sub">Respostas curtas para as dúvidas mais comuns de janeiro.</p>
+    <details><summary>Qual o valor do DAS MEI em 2027?</summary><p>Com o salário mínimo de R$ 1.743, o INSS do MEI (5%) fica em R$ 87,15. Somando R$ 1,00 de ICMS, R$ 5,00 de ISS e R$ 1,00 de CBS/IBS, a guia fica em R$ 89,15 para comércio e indústria, R$ 93,15 para serviços e R$ 94,15 para quem faz os dois. O valor definitivo é o que aparece na guia emitida pelo PGMEI.</p></details>
+    <details><summary>Qual o limite de faturamento do MEI em 2027?</summary><p>R$ 110 mil no ano, o que dá em média R$ 9.166,67 por mês. Quem abre o MEI durante o ano tem limite proporcional aos meses de atividade. Em 2028 o teto passa para R$ 140 mil. A mudança veio da Lei Complementar nº 238, de outubro de 2026.</p></details>
+    <details><summary>O que acontece se eu passar do limite?</summary><p>Se passar em até 20%, você paga um DAS complementar sobre o excesso e vira microempresa no ano seguinte. Se passar em mais de 20%, o desenquadramento é retroativo ao começo do ano, com imposto recalculado como microempresa. Por isso vale acompanhar o acumulado todo mês.</p></details>
+    <details><summary>Faturei mais de R$ 81 mil em 2026. E agora?</summary><p>O limite de 2026 continuou sendo R$ 81 mil. O novo teto de R$ 110 mil vale para o faturamento de 2027. Se você passou do limite em 2026, fale com um contador para ver o DAS complementar e como voltar ao MEI.</p></details>
+    <details><summary>O MEI é obrigado a emitir nota fiscal em 2027?</summary><p>Para vendas e serviços a empresas (CNPJ), a nota é obrigatória em cada operação, como já era. A novidade é que a dispensa para vendas a pessoa física acabou em 31/12/2026. As regras publicadas permitem registrar essas vendas de forma consolidada, sem uma nota para cada cliente. Como a regulamentação é recente, confirme no Portal do Empreendedor ou com o seu contador como fazer na sua cidade.</p></details>
+    <details><summary>Quando vence a declaração anual do MEI?</summary><p>A DASN-SIMEI referente a 2026 deve ser entregue até 31 de maio de 2027. Ela é obrigatória mesmo para quem não faturou nada. O atraso gera multa mínima de R$ 50,00.</p></details>
+    <details><summary>Estas calculadoras são oficiais?</summary><p>Não. Este é um site independente, sem ligação com a Receita Federal, o Sebrae ou o governo. As contas seguem as regras publicadas, mas não substituem a guia oficial nem a orientação de um contador.</p></details>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><b>MEI 2027</b> é uma ferramenta independente e gratuita. Não é um site do governo. Os valores são calculados a partir das regras publicadas e podem mudar. Consulte sempre o <a href="https://www.gov.br/empresas-e-negocios/pt-br/empreendedor" rel="noopener">Portal do Empreendedor</a>.</p>
+    <p>Fontes consultadas em 1º/01/2027:</p>
+    <ul class="fontes">
+      <li><a href="https://www.gov.br/memp/pt-br/prospera-mei/teto-do-mei" rel="noopener">Ministério do Empreendedorismo: teto do MEI</a></li>
+      <li><a href="https://www.gov.br/memp/pt-br/assuntos/noticias/congresso-aprova-pacote-do-mei-com-teto-de-ate-r-140-mil-dois-empregados-e-perdao-de-dividas-federais" rel="noopener">Ministério do Empreendedorismo: pacote do MEI aprovado</a></li>
+      <li>Decreto nº 13.219/2026 (salário mínimo de R$ 1.743) e Resolução CGSN nº 190/2026 (CBS/IBS na guia do MEI)</li>
+    </ul>
+    <p id="redes"></p>
+  </div>
+</footer>
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Qual o valor do DAS MEI em 2027?","acceptedAnswer":{"@type":"Answer","text":"Com o salário mínimo de R$ 1.743, o DAS calculado fica em R$ 89,15 para comércio e indústria, R$ 93,15 para serviços e R$ 94,15 para comércio e serviços. O valor definitivo é o da guia emitida pelo PGMEI."}},
+{"@type":"Question","name":"Qual o limite de faturamento do MEI em 2027?","acceptedAnswer":{"@type":"Answer","text":"R$ 110 mil no ano, em média R$ 9.166,67 por mês, com limite proporcional para quem abre o MEI durante o ano. Em 2028 o teto passa para R$ 140 mil."}},
+{"@type":"Question","name":"Quando vence a declaração anual do MEI em 2027?","acceptedAnswer":{"@type":"Answer","text":"A DASN-SIMEI referente a 2026 deve ser entregue até 31 de maio de 2027, mesmo sem faturamento."}}
+]}
+</script>
+<script src="../config.js"></script>
+<script>
+// Regras de 2027. Ajuste aqui se algum valor oficial mudar.
+var REGRAS = {
+  ano: 2027,
+  salarioMinimo: 1743.00,
+  salarioMinimoAnterior: 1621.00,
+  inssGeral: 0.05,
+  inssCaminhoneiro: 0.12,
+  icms: 1.00,
+  iss: 5.00,
+  cbsIbs: 1.00,
+  limiteAnual: 110000,
+  tolerancia: 0.20
+};
+var MESES = ["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
+var $ = function(id){ return document.getElementById(id); };
+var brl = function(v){ return v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"}); };
+var num = function(id){ var v = parseFloat($(id).value); return isFinite(v) && v > 0 ? v : 0; };
+var arred = function(v){ return Math.round(v * 100) / 100; };
+
+function valorDas(tipo, ativ, salario, comCbs){
+  var inss = arred(salario * (tipo === "caminhoneiro" ? REGRAS.inssCaminhoneiro : REGRAS.inssGeral));
+  var icms = (ativ === "comercio" || ativ === "ambos") ? REGRAS.icms : 0;
+  var iss = (ativ === "servicos" || ativ === "ambos") ? REGRAS.iss : 0;
+  var cbs = comCbs ? REGRAS.cbsIbs : 0;
+  return {inss: inss, icms: icms, iss: iss, cbs: cbs, total: arred(inss + icms + iss + cbs)};
+}
+
+function calcDas(){
+  var tipo = $("dasTipo").value, ativ = $("dasAtiv").value, meses = parseInt($("dasMeses").value, 10);
+  var d = valorDas(tipo, ativ, REGRAS.salarioMinimo, true);
+  var antes = valorDas(tipo, ativ, REGRAS.salarioMinimoAnterior, false);
+  $("dasValor").textContent = brl(d.total);
+  var linhas = [["INSS (" + (tipo === "caminhoneiro" ? "12" : "5") + "% de " + brl(REGRAS.salarioMinimo) + ")", d.inss]];
+  if (d.icms) linhas.push(["ICMS", d.icms]);
+  if (d.iss) linhas.push(["ISS", d.iss]);
+  linhas.push(["CBS e IBS (novo em 2027)", d.cbs]);
+  linhas.push(["Total em " + meses + (meses === 1 ? " mês" : " meses"), arred(d.total * meses)]);
+  linhas.push(["Aumento sobre 2026, por mês", arred(d.total - antes.total)]);
+  $("dasTabela").innerHTML = linhas.map(function(l){ return "<tr><td>" + l[0] + "</td><td>" + brl(l[1]) + "</td></tr>"; }).join("");
+  $("dasAtivDica").textContent = tipo === "caminhoneiro"
+    ? "Transporte dentro do município paga ISS (serviços). Entre municípios ou estados paga ICMS (comércio)."
+    : "Vendedores e fabricantes pagam ICMS. Prestadores de serviço pagam ISS.";
+}
+
+function calcLimite(){
+  var abertura = parseInt($("limAbertura").value, 10); // 0 = antes de 2027; 1..12 = mês de abertura
+  var mesInicio = abertura === 0 ? 1 : abertura;
+  var mesesAtivos = 12 - mesInicio + 1;
+  var limite = abertura === 0 ? REGRAS.limiteAnual : arred(REGRAS.limiteAnual / 12 * mesesAtivos);
+  var mesAte = parseInt($("limMes").value, 10);
+  if (mesAte < mesInicio) { mesAte = mesInicio; $("limMes").value = String(mesInicio); }
+  var fat = num("limFat");
+  var resta = arred(limite - fat);
+  var usado = limite > 0 ? fat / limite : 0;
+  var decorridos = mesAte - mesInicio + 1;
+  var faltam = 12 - mesAte;
+  var proj = decorridos > 0 ? arred(fat / decorridos * mesesAtivos) : 0;
+  $("limResta").textContent = brl(Math.max(resta, 0));
+  $("limTotal").textContent = brl(limite);
+  $("limUsado").textContent = (usado * 100).toLocaleString("pt-BR", {maximumFractionDigits: 1}) + "%";
+  $("limMedia").textContent = faltam > 0 ? brl(Math.max(resta, 0) / faltam) + " por mês" : "ano encerrado";
+  $("limProj").textContent = fat > 0 ? brl(proj) : "informe o faturamento";
+  var barra = $("limBarra"), aviso = $("limAviso"), teto = arred(limite * (1 + REGRAS.tolerancia));
+  barra.style.width = Math.min(usado * 100, 100) + "%";
+  var nivel = "ok", texto;
+  if (fat === 0) {
+    texto = "Informe o faturamento para ver a sua situação.";
+  } else if (fat > teto) {
+    nivel = "perigo";
+    texto = "Você passou do limite em mais de 20% (acima de " + brl(teto) + "). O desenquadramento é retroativo ao início do ano. Procure um contador agora.";
+  } else if (fat > limite) {
+    nivel = "perigo";
+    texto = "Você passou do limite em " + brl(fat - limite) + ". Dentro da tolerância de 20% você paga um DAS complementar sobre o excesso e vira microempresa em 2028. Não passe de " + brl(teto) + ".";
+  } else if (proj > limite) {
+    nivel = "atencao";
+    texto = "Nesse ritmo você fecha o ano com " + brl(proj) + " e estoura o limite. Para continuar MEI, mantenha a média em até " + (faltam > 0 ? brl(resta / faltam) + " por mês." : brl(resta) + ".");
+  } else if (usado >= 0.8) {
+    nivel = "atencao";
+    texto = "Você já usou mais de 80% do limite. Acompanhe cada venda até dezembro.";
+  } else {
+    texto = "Tudo certo. Nesse ritmo você fecha 2027 dentro do limite, com folga de " + brl(limite - proj) + ".";
+  }
+  barra.className = nivel === "ok" ? "" : nivel;
+  aviso.className = "aviso " + nivel;
+  aviso.textContent = texto;
+}
+
+function calcPreco(){
+  var renda = num("prRenda"), custos = num("prCustos"), horas = num("prHoras");
+  var pct = Math.min(Math.max(num("prFat"), 0), 100) / 100;
+  var ferias = Math.min(num("prFerias"), 51);
+  var das = valorDas("geral", "servicos", REGRAS.salarioMinimo, true).total;
+  var semanas = 52 - ferias;
+  var horasAno = horas * semanas * pct;
+  var precisaAno = (renda + custos + das) * 12;
+  var hora = horasAno > 0 ? precisaAno / horasAno : 0;
+  var mesesTrab = semanas / 52 * 12;
+  $("prValor").textContent = brl(hora);
+  $("prMes").textContent = brl(mesesTrab > 0 ? precisaAno / mesesTrab : 0);
+  $("prAno").textContent = brl(precisaAno);
+  $("prHorasMes").textContent = (horasAno / 12).toLocaleString("pt-BR", {maximumFractionDigits: 0}) + " h";
+  $("prDia").textContent = brl(hora * 8);
+  var aviso = $("prAviso");
+  if (horasAno === 0) {
+    aviso.className = "aviso atencao";
+    aviso.textContent = "Preencha as horas de trabalho para calcular.";
+  } else if (precisaAno > REGRAS.limiteAnual) {
+    aviso.className = "aviso atencao";
+    aviso.textContent = "Para essa renda você precisa faturar " + brl(precisaAno) + " no ano, acima do limite do MEI de " + brl(REGRAS.limiteAnual) + ". Vale conversar com um contador sobre virar microempresa.";
+  } else {
+    aviso.className = "aviso ok";
+    aviso.textContent = "Esse faturamento cabe no limite do MEI e usa " + (precisaAno / REGRAS.limiteAnual * 100).toLocaleString("pt-BR", {maximumFractionDigits: 0}) + "% do teto de 2027. Já inclui o DAS de serviços de " + brl(das) + " por mês.";
+  }
+}
+
+function vencimento(ano, mesIndice){ // dia 20; se cair no fim de semana, próximo dia útil
+  var d = new Date(ano, mesIndice, 20);
+  if (d.getDay() === 6) d.setDate(22);
+  if (d.getDay() === 0) d.setDate(21);
+  return d;
+}
+
+function montar(){
+  var i, op = "";
+  for (i = 12; i >= 1; i--) op += "<option value='" + i + "'>" + i + "</option>";
+  $("dasMeses").innerHTML = op;
+  op = "<option value='0'>Antes de 2027</option>";
+  for (i = 0; i < 12; i++) op += "<option value='" + (i + 1) + "'>Em " + MESES[i] + " de 2027</option>";
+  $("limAbertura").innerHTML = op;
+  op = "";
+  for (i = 0; i < 12; i++) op += "<option value='" + (i + 1) + "'>" + MESES[i].charAt(0).toUpperCase() + MESES[i].slice(1) + "</option>";
+  $("limMes").innerHTML = op;
+  var hoje = new Date();
+  $("limMes").value = String(hoje.getFullYear() === REGRAS.ano ? hoje.getMonth() + 1 : 1);
+
+  var cal = "";
+  for (i = 0; i < 12; i++) {
+    var v = vencimento(i === 11 ? REGRAS.ano + 1 : REGRAS.ano, (i + 1) % 12);
+    cal += "<div><b>DAS de " + MESES[i] + "</b>vence em " + v.toLocaleDateString("pt-BR") + "</div>";
+    if (i === 3) cal += "<div class='dasn'><b>Declaração anual</b>DASN-SIMEI até 31/05/2027</div>";
+  }
+  $("calendario").innerHTML = cal;
+  $("resumoDas").textContent = brl(valorDas("geral", "comercio", REGRAS.salarioMinimo, true).total);
+
+  var S = window.SITE || {};
+  $("kitPreco").textContent = S.precoKitMei || "";
+  $("kitDe").textContent = S.precoKitMeiDe ? "de " + S.precoKitMeiDe + " por" : "";
+  var btn = $("kitBtn");
+  if (S.checkoutKitMei) {
+    btn.href = S.checkoutKitMei; btn.target = "_blank"; btn.rel = "noopener";
+  } else {
+    btn.textContent = "Em breve"; btn.setAttribute("aria-disabled", "true"); btn.style.opacity = ".65"; btn.style.pointerEvents = "none";
+  }
+  var redes = [["instagram", "Instagram"], ["tiktok", "TikTok"], ["youtube", "YouTube"]]
+    .filter(function(r){ return S[r[0]]; })
+    .map(function(r){ return "<a href='" + S[r[0]] + "' rel='noopener'>" + r[1] + "</a>"; });
+  $("redes").innerHTML = redes.length ? "Siga: " + redes.join(" · ") : "";
+
+  ["dasTipo", "dasAtiv", "dasMeses"].forEach(function(id){ $(id).addEventListener("change", calcDas); });
+  ["limAbertura", "limMes"].forEach(function(id){ $(id).addEventListener("change", calcLimite); });
+  $("limFat").addEventListener("input", calcLimite);
+  ["prRenda", "prCustos", "prHoras", "prFat", "prFerias"].forEach(function(id){ $(id).addEventListener("input", calcPreco); });
+  calcDas(); calcLimite(); calcPreco();
+}
+montar();
+</script>
+</body>
+</html>

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://migueljrbr.github.io/ferramentas/sitemap.xml
